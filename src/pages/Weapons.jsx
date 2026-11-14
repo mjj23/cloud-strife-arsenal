@@ -1,10 +1,14 @@
+import AddWeaponForm from "../components/AddWeaponForm.jsx";
 import { useEffect, useState } from "react";
 import "./Weapons.css";
+
 import WeaponCard from "../components/WeaponCard.jsx";
+import WeaponDetailsModal from "../components/WeaponDetailsModal.jsx";
 
 function Weapons() {
     const [weapons, setWeapons] = useState([]);
     const [loading, setLoading] = useState(true);
+    const [selectedWeapon, setSelectedWeapon] = useState(null);
 
     const serverUrl = "https://node-hello-world-ojxv.onrender.com";
 
@@ -25,6 +29,14 @@ function Weapons() {
         loadWeapons();
     }, []);
 
+    
+    function handleWeaponAdded(newWeapon) {
+    setWeapons((currentWeapons) => [
+        ...currentWeapons,
+        newWeapon
+    ]);
+}
+
     return (
         <main>
             <section className="weapons-heading">
@@ -32,8 +44,7 @@ function Weapons() {
                 <h2>Cloud's Weapons</h2>
 
                 <p>
-                    Explore several weapons used by Cloud Strife throughout
-                    Final Fantasy VII.
+                    Select a weapon to view more information about it.
                 </p>
             </section>
 
@@ -42,15 +53,32 @@ function Weapons() {
                     <p>Loading weapons...</p>
                 ) : (
                     weapons.map((weapon) => (
-                        <WeaponCard
+                        <div
+                            className="clickable-weapon"
                             key={weapon.id}
-                            image={`${serverUrl}/${weapon.image}`}
-                            name={weapon.name}
-                            description={weapon.description}
-                        />
+                            onClick={() => setSelectedWeapon(weapon)}
+                        >
+                            <WeaponCard
+                                image={`${serverUrl}/${weapon.image}`}
+                                name={weapon.name}
+                                description={weapon.description}
+                            />
+                        </div>
                     ))
                 )}
+            
             </section>
+
+              <AddWeaponForm
+                    serverUrl={serverUrl}
+                    onWeaponAdded={handleWeaponAdded}
+            />
+
+            <WeaponDetailsModal
+                weapon={selectedWeapon}
+                onClose={() => setSelectedWeapon(null)}
+                serverUrl={serverUrl}
+            />
         </main>
     );
 }

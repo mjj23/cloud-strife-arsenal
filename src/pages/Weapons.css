@@ -46,3 +46,12 @@
         max-width: 350px;
     }
 }
+
+.clickable-weapon {
+    cursor: pointer;
+}
+
+.clickable-weapon:hover {
+    transform: translateY(-5px);
+    transition: 0.2s;
+}

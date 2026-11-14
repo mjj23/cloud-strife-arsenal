@@ -1,0 +1,70 @@
+.modal-overlay {
+    position: fixed;
+    inset: 0;
+    background-color: rgba(5, 8, 16, 0.85);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    z-index: 1000;
+}
+
+.weapon-modal {
+    position: relative;
+    width: 100%;
+    max-width: 700px;
+    background-color: #0b111c;
+    border: 1px solid #1e2c3d;
+    padding: 30px;
+    display: flex;
+    align-items: center;
+    gap: 30px;
+}
+
+.weapon-modal img {
+    width: 45%;
+    max-height: 350px;
+    object-fit: contain;
+}
+
+.modal-content {
+    flex: 1;
+}
+
+.modal-content h2 {
+    color: #66d9ff;
+    margin-top: 5px;
+}
+
+.modal-content p {
+    color: #aab3c0;
+    line-height: 1.6;
+}
+
+.weapon-id {
+    color: #9bdcff !important;
+    font-weight: bold;
+}
+
+.modal-close {
+    position: absolute;
+    top: 12px;
+    right: 15px;
+    background: none;
+    border: none;
+    color: #66d9ff;
+    font-size: 24px;
+    cursor: pointer;
+}
+
+@media (max-width: 700px) {
+    .weapon-modal {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .weapon-modal img {
+        width: 100%;
+        max-height: 250px;
+    }
+}
