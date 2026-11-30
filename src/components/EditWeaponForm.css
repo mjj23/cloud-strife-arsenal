@@ -1,0 +1,70 @@
+.edit-weapon-section {
+    width: 90%;
+    max-width: 800px;
+    margin: 60px auto;
+    padding: 30px;
+    background-color: #0b111c;
+    border: 1px solid #1e2c3d;
+}
+
+.edit-weapon-section h2 {
+    color: #66d9ff;
+    text-align: center;
+}
+
+.edit-weapon-form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    margin-top: 25px;
+}
+
+.edit-form-buttons {
+    display: flex;
+    gap: 15px;
+}
+
+.edit-form-buttons button {
+    flex: 1;
+    padding: 12px;
+    border: none;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.edit-form-buttons button[type="submit"] {
+    background-color: #66d9ff;
+    color: #050810;
+}
+
+.edit-form-buttons button[type="submit"]:hover {
+    background-color: #9bdcff;
+}
+
+.cancel-button {
+    background-color: #2a3442;
+    color: #e8edf5;
+}
+
+.cancel-button:hover {
+    background-color: #3a4656;
+}
+
+.edit-form-message {
+    margin-top: 20px;
+    padding: 12px;
+    text-align: center;
+    background-color: #111927;
+    color: #9bdcff;
+    border-left: 4px solid #66d9ff;
+}
+
+@media (max-width: 700px) {
+    .edit-weapon-section {
+        padding: 20px;
+    }
+
+    .edit-form-buttons {
+        flex-direction: column;
+    }
+}
