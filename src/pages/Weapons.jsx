@@ -44,7 +44,7 @@ function Weapons() {
     function handleWeaponUpdated(updatedWeapon) {
         setWeapons((currentWeapons) =>
             currentWeapons.map((weapon) =>
-                weapon.id === updatedWeapon.id
+                weapon._id === updatedweapon._id
                     ? updatedWeapon
                     : weapon
             )
@@ -65,7 +65,7 @@ function Weapons() {
 
         try {
             const response = await fetch(
-                `${serverUrl}/api/weapons/${weapon.id}`,
+                `${serverUrl}/api/weapons/${weapon._id}`,
                 {
                     method: "DELETE"
                 }
@@ -83,7 +83,7 @@ function Weapons() {
             setWeapons((currentWeapons) =>
                 currentWeapons.filter(
                     (currentWeapon) =>
-                        currentWeapon.id !== weapon.id
+                        currentweapon._id !== weapon._id
                 )
             );
 
@@ -125,7 +125,7 @@ function Weapons() {
                     weapons.map((weapon) => (
                         <div
                             className="weapon-management-card"
-                            key={weapon.id}
+                            key={weapon._id}
                         >
                             <div
                                 className="clickable-weapon"

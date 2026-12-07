@@ -4,12 +4,11 @@ import "./AddWeaponForm.css";
 function AddWeaponForm({ serverUrl, onWeaponAdded }) {
     const [name, setName] = useState("");
     const [description, setDescription] = useState("");
-    const [image, setImage] = useState("images/buster-sword.png");
+    const [image, setImage] = useState(null);
     const [message, setMessage] = useState("");
 
     async function handleSubmit(event) {
         event.preventDefault();
-
         setMessage("");
 
         if (name.trim().length < 3 || name.trim().length > 50) {
@@ -28,23 +27,20 @@ function AddWeaponForm({ serverUrl, onWeaponAdded }) {
         }
 
         if (!image) {
-            setMessage("Please choose an image.");
+            setMessage("Please choose a weapon picture.");
             return;
         }
 
-        const newWeapon = {
-            name: name.trim(),
-            description: description.trim(),
-            image: image
-        };
+        const formData = new FormData();
+
+        formData.append("name", name.trim());
+        formData.append("description", description.trim());
+        formData.append("image", image);
 
         try {
             const response = await fetch(`${serverUrl}/api/weapons`, {
                 method: "POST",
-                headers: {
-                    "Content-Type": "application/json"
-                },
-                body: JSON.stringify(newWeapon)
+                body: formData
             });
 
             const data = await response.json();
@@ -59,7 +55,9 @@ function AddWeaponForm({ serverUrl, onWeaponAdded }) {
             setMessage("Weapon added successfully!");
             setName("");
             setDescription("");
-            setImage("images/buster-sword.png");
+            setImage(null);
+
+            event.target.reset();
         } catch (error) {
             console.error("Could not add weapon:", error);
             setMessage("Could not connect to the server.");
@@ -69,21 +67,30 @@ function AddWeaponForm({ serverUrl, onWeaponAdded }) {
     return (
         <section className="add-weapon-section">
             <p className="section-label">Arsenal Management</p>
+
             <h2>Add a Weapon</h2>
 
             <p className="form-intro">
-                Add a new weapon to the Cloud Strife Arsenal database.
+                Add a new weapon and picture to the Cloud Strife Arsenal.
             </p>
 
-            <form className="add-weapon-form" onSubmit={handleSubmit}>
+            <form
+                className="add-weapon-form"
+                onSubmit={handleSubmit}
+                encType="multipart/form-data"
+            >
                 <div className="form-group">
-                    <label htmlFor="weapon-name">Weapon Name</label>
+                    <label htmlFor="weapon-name">
+                        Weapon Name
+                    </label>
 
                     <input
                         id="weapon-name"
                         type="text"
                         value={name}
-                        onChange={(event) => setName(event.target.value)}
+                        onChange={(event) =>
+                            setName(event.target.value)
+                        }
                         minLength="3"
                         maxLength="50"
                         required
@@ -91,7 +98,9 @@ function AddWeaponForm({ serverUrl, onWeaponAdded }) {
                 </div>
 
                 <div className="form-group">
-                    <label htmlFor="weapon-description">Description</label>
+                    <label htmlFor="weapon-description">
+                        Description
+                    </label>
 
                     <textarea
                         id="weapon-description"
@@ -107,41 +116,19 @@ function AddWeaponForm({ serverUrl, onWeaponAdded }) {
                 </div>
 
                 <div className="form-group">
-                    <label htmlFor="weapon-image">Weapon Image</label>
+                    <label htmlFor="weapon-image">
+                        Weapon Picture
+                    </label>
 
-                    <select
+                    <input
                         id="weapon-image"
-                        value={image}
-                        onChange={(event) => setImage(event.target.value)}
-                    >
-                        <option value="images/buster-sword.png">
-                            Buster Sword Image
-                        </option>
-
-                        <option value="images/crystal-sword1.png">
-                            Crystal Sword Image
-                        </option>
-
-                        <option value="images/rune-blade.png">
-                            Rune Blade Image
-                        </option>
-
-                        <option value="images/umbral-blade.png">
-                            Umbral Blade Image
-                        </option>
-
-                        <option value="images/igneous-saber.png">
-                            Igneous Saber Image
-                        </option>
-
-                        <option value="images/sleek-saber.png">
-                            Sleek Saber Image
-                        </option>
-
-                        <option value="images/slipstream-saber.png">
-                            Slipstream Saber Image
-                        </option>
-                    </select>
+                        type="file"
+                        accept="image/*"
+                        onChange={(event) =>
+                            setImage(event.target.files[0])
+                        }
+                        required
+                    />
                 </div>
 
                 <button type="submit">

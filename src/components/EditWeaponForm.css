@@ -68,3 +68,9 @@
         flex-direction: column;
     }
 }
+
+.image-help {
+    color: #aab3c0;
+    font-size: 14px;
+    margin: 5px 0 0;
+}

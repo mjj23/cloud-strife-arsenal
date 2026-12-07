@@ -4,14 +4,14 @@ import "./EditWeaponForm.css";
 function EditWeaponForm({ weapon, serverUrl, onWeaponUpdated, onCancel }) {
     const [name, setName] = useState("");
     const [description, setDescription] = useState("");
-    const [image, setImage] = useState("images/buster-sword.png");
+    const [image, setImage] = useState(null);
     const [message, setMessage] = useState("");
 
     useEffect(() => {
         if (weapon) {
             setName(weapon.name);
             setDescription(weapon.description);
-            setImage(weapon.image);
+            setImage(null);
             setMessage("");
         }
     }, [weapon]);
@@ -39,26 +39,21 @@ function EditWeaponForm({ weapon, serverUrl, onWeaponUpdated, onCancel }) {
             return;
         }
 
-        if (!image) {
-            setMessage("Please choose an image.");
-            return;
-        }
+        const formData = new FormData();
 
-        const updatedWeapon = {
-            name: name.trim(),
-            description: description.trim(),
-            image: image
-        };
+        formData.append("name", name.trim());
+        formData.append("description", description.trim());
+
+        if (image) {
+            formData.append("image", image);
+        }
 
         try {
             const response = await fetch(
-                `${serverUrl}/api/weapons/${weapon.id}`,
+                `${serverUrl}/api/weapons/${weapon._id}`,
                 {
                     method: "PUT",
-                    headers: {
-                        "Content-Type": "application/json"
-                    },
-                    body: JSON.stringify(updatedWeapon)
+                    body: formData
                 }
             );
 
@@ -80,17 +75,26 @@ function EditWeaponForm({ weapon, serverUrl, onWeaponUpdated, onCancel }) {
     return (
         <section className="edit-weapon-section">
             <p className="section-label">Arsenal Management</p>
+
             <h2>Edit Weapon</h2>
 
-            <form className="edit-weapon-form" onSubmit={handleSubmit}>
+            <form
+                className="edit-weapon-form"
+                onSubmit={handleSubmit}
+                encType="multipart/form-data"
+            >
                 <div className="form-group">
-                    <label htmlFor="edit-name">Weapon Name</label>
+                    <label htmlFor="edit-name">
+                        Weapon Name
+                    </label>
 
                     <input
                         id="edit-name"
                         type="text"
                         value={name}
-                        onChange={(event) => setName(event.target.value)}
+                        onChange={(event) =>
+                            setName(event.target.value)
+                        }
                         minLength="3"
                         maxLength="50"
                         required
@@ -98,7 +102,9 @@ function EditWeaponForm({ weapon, serverUrl, onWeaponUpdated, onCancel }) {
                 </div>
 
                 <div className="form-group">
-                    <label htmlFor="edit-description">Description</label>
+                    <label htmlFor="edit-description">
+                        Description
+                    </label>
 
                     <textarea
                         id="edit-description"
@@ -114,35 +120,22 @@ function EditWeaponForm({ weapon, serverUrl, onWeaponUpdated, onCancel }) {
                 </div>
 
                 <div className="form-group">
-                    <label htmlFor="edit-image">Weapon Image</label>
+                    <label htmlFor="edit-image">
+                        Replace Picture
+                    </label>
 
-                    <select
+                    <input
                         id="edit-image"
-                        value={image}
-                        onChange={(event) => setImage(event.target.value)}
-                    >
-                        <option value="images/buster-sword.png">
-                            Buster Sword Image
-                        </option>
-                        <option value="images/crystal-sword1.png">
-                            Crystal Sword Image
-                        </option>
-                        <option value="images/rune-blade.png">
-                            Rune Blade Image
-                        </option>
-                        <option value="images/umbral-blade.png">
-                            Umbral Blade Image
-                        </option>
-                        <option value="images/igneous-saber.png">
-                            Igneous Saber Image
-                        </option>
-                        <option value="images/sleek-saber.png">
-                            Sleek Saber Image
-                        </option>
-                        <option value="images/slipstream-saber.png">
-                            Slipstream Saber Image
-                        </option>
-                    </select>
+                        type="file"
+                        accept="image/*"
+                        onChange={(event) =>
+                            setImage(event.target.files[0])
+                        }
+                    />
+
+                    <p className="image-help">
+                        Leave this blank to keep the current picture.
+                    </p>
                 </div>
 
                 <div className="edit-form-buttons">

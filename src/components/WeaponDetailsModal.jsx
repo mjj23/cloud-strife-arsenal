@@ -30,7 +30,7 @@ function WeaponDetailsModal({ weapon, onClose, serverUrl }) {
                     <p>{weapon.description}</p>
 
                     <p className="weapon-id">
-                        Arsenal ID: {weapon.id}
+                        Arsenal ID: {weapon._id}
                     </p>
                 </div>
             </div>
